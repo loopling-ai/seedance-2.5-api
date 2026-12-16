@@ -1,26 +1,43 @@
 # Seedance 2.5 API
 
 **Same model. Less per second.**
-Seedance 2.5 from $0.0791 per second, 23% below official. One key, three calls, an MP4.
+Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
 
-[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
+[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Model page](https://loopling.ai/developers/models/seedance-2.5)
+
+Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included.
+
+## Made on loopling
+
+Each clip is the one its model page plays, beside the request that page sends for it. Click a still to open the page.
+
+| Clip | Request |
+| --- | --- |
+| <a href="https://loopling.ai/developers/models/seedance-2.5-flash"><img src="https://loopling.ai/landing/media/seedance-sample25flash-1280-e82216f5a0.webp" width="320" alt="A paper boat drifting down a neon-lit gutter at night, made with Seedance 2.5 Flash"></a> | **`seedance-2.5-flash`** · `720p` · `16:9` · `10` s · sound on<br><br>*A paper boat drifts down a rain-filled street gutter at night. Neon signs ripple in the water, raindrops ring the surface, the camera glides low beside the boat at water level. Gentle rain and distant city hum.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4) |
+| <a href="https://loopling.ai/developers/models/seedance-2.0"><img src="https://loopling.ai/landing/media/seedance-sample20-1280-0ad4892a86.webp" width="320" alt="An old fisherman hauling a net into a wooden boat on a misty lake at dawn, made with Seedance 2.0"></a> | **`seedance-2.0`** · `720p` · `16:9` · `10` s · sound on<br><br>*At dawn on a misty lake, an old fisherman hauls a net into his wooden boat. Water streams off the mesh and catches the first warm light; the camera pushes in slowly from the bow. Lapping water and creaking oars.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20-1280-h264-32daf24347.mp4) |
+| <a href="https://loopling.ai/developers/models/seedance-2.0-fast"><img src="https://loopling.ai/landing/media/seedance-sample20fast-1280-cb07667d34.webp" width="320" alt="A skateboarder carving a concrete bowl at golden hour, made with Seedance 2.0 Fast"></a> | **`seedance-2.0-fast`** · `720p` · `16:9` · `10` s · sound on<br><br>*Golden hour in an empty concrete skate bowl, one continuous wide shot. A skateboarder carves along the curved wall and pops out over the lip, the whole rider always in frame from head to board. Dust glows in the low sun as the camera tracks alongside at a distance. Wheels rumbling on concrete.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20fast-1280-h264-8eb19dcd03.mp4) |
+
+The stills play muted on loopling.ai; each clip was made with sound on.
 
 ## Price per second
 
-US dollars per delivered second, pay as you go, audio included. Christmas pricing, through January 5, 2027.
-
+<!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
-| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | 2–45 s |
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
+| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | 2–45 s |
+| Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | 3–45 s |
 
-A 5-second Seedance 2.5 clip: $0.40 at 480p, $0.89 at 720p, $2.19 at 1080p, $3.52 at 4K.
-Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/pricing).
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
+
+A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->.
+Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/docs/models#sec-billing).
 
 The live list, no key needed:
 
@@ -30,18 +47,21 @@ curl https://loopling.ai/v1/models
 
 ## Top up more. Pay less per second.
 
-Seedance 2.5, set by your top-ups in the last 30 days. No contract.
+Set by your paid top-ups in the 30 days before each request. No contract.
 
-| Top-ups in 30 days | Below official | 480p | 720p | 1080p | 4K |
-| --- | --- | --- | --- | --- | --- |
+<!-- prices:start volume model=seedance-2.5 -->
+| Paid top-ups in the last 30 days | Below list | 480p | 720p | 1080p | 4K |
+| --- | ---: | ---: | ---: | ---: | ---: |
 | Pay as you go | 23% | $0.0791 | $0.1779 | $0.4378 | $0.7035 |
 | From $1,000 | 26% | $0.0760 | $0.1710 | $0.4207 | $0.6761 |
 | From $5,000 | 29% | $0.0729 | $0.1640 | $0.4037 | $0.6487 |
-| From $20,000 | Custom | [by email](mailto:hello@loopling.ai) | | | |
+
+Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+<!-- prices:end -->
 
 ## Quickstart
 
-Keys need one top-up, from $10. Then set `LOOPLING_API_KEY`.
+You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
 
 ### curl
 
@@ -114,29 +134,120 @@ with open("lantern.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
 
+### Node
+
+Node 18 or later. No package to install.
+
+```javascript
+import fs from 'node:fs'
+
+const API = 'https://loopling.ai/v1/video/generations'
+const key = process.env.LOOPLING_API_KEY
+if (!key) throw new Error('Set LOOPLING_API_KEY first.')
+const headers = { Authorization: `Bearer ${key}` }
+
+// 1. Submit
+const res = await fetch(API, {
+  method: 'POST',
+  headers: { ...headers, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    model: 'seedance-2.5',
+    prompt: 'A paper lantern drifting over a night harbour, slow dolly in',
+    aspect_ratio: '16:9',
+    resolution: '1080p',
+    duration: 5,
+  }),
+})
+const generation = await res.json()
+if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+
+// 2. Poll
+let gen
+for (;;) {
+  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  if (gen.status === 'succeeded') break
+  if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
+  await new Promise((r) => setTimeout(r, 5000))
+}
+
+// 3. Download. The link is signed for 15 minutes.
+const file = await fetch(gen.video.url)
+await fs.promises.writeFile('lantern.mp4', Buffer.from(await file.arrayBuffer()))
+```
+
+### Image to video in Python
+
+Send a public image URL as `first_frame_url`. The clip opens on it. Add `last_frame_url` to close on another.
+
+```python
+import os
+
+import requests
+
+res = requests.post(
+    "https://loopling.ai/v1/video/generations",
+    headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
+    json={
+        "model": "seedance-2.5",
+        "prompt": "The lantern lifts off the water and drifts toward the masts",
+        "first_frame_url": "https://example.com/lantern.jpg",
+        "resolution": "720p",
+        "duration": 5,
+    },
+)
+res.raise_for_status()
+print(res.json()["id"])  # poll it as in the quickstart
+```
+
+Leave `aspect_ratio` out and the first frame sets the shape. A fixed ratio center-crops the frame to it.
+
 ## Examples
 
-The same code as files: [`examples/quickstart.sh`](examples/quickstart.sh) and [`examples/quickstart.py`](examples/quickstart.py).
+The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.py`](examples/quickstart.py), [`quickstart.mjs`](examples/quickstart.mjs) and [`image_to_video.py`](examples/image_to_video.py).
+
+## Questions
+
+**What does the Seedance 2.5 API cost per second?**
+Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
+
+**Seedance 2.5 Flash or Seedance 2.5?**
+Flash renders 480p and 720p, takes up to 20 references, and costs <!-- prices:start line model=seedance-2.5-flash -->$0.0517 a second at 480p and $0.1164 at 720p<!-- prices:end -->. Seedance 2.5 adds 1080p and 4K and up to 50 references; both run 4–30 s.
+
+**What do 1080p and 4K cost on Seedance 2.5?**
+A 5-second clip costs <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days.
+
+**How do I turn an image into a video in Python?**
+POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
 
 ## What it takes
 
 - **Text.** A prompt, up to 4,000 characters.
 - **Frames.** `first_frame_url`, and `last_frame_url` with it.
-- **References.** Up to 30 images, 10 videos and 10 audio files on Seedance 2.5. Frames or references, not both.
+- **References.** Up to 30 images, 10 videos and 10 audio files on Seedance 2.5, 50 in all. Frames or references, not both.
 - **Edit and extend.** `task: "edit"` changes a clip. `task: "extend"` continues it.
 - **Drafts.** `draft: true` renders at 480p. Promote the one you keep to 1080p or 4K within 14 days.
+- **Length.** 4–30 s, in whole seconds. Six fixed aspect ratios, or `adaptive`.
+
+## What it does not take
+
+- No `seed` at 1080p or 4K, or on a draft. Leave it out, or send `-1`.
+- No frames and references in one request (`conflicting_references`).
+- No `adaptive` ratio at 1080p or 4K without a first frame.
+- No watermark: `"watermark": true` is refused.
+
+The other models' limits: [Models & pricing](https://loopling.ai/developers/docs/models). Kling 4.5, MAGI-2 and HappyWan each have their own repository: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api), [magi-2-api](https://github.com/loopling-ai/magi-2-api), [happywan-api](https://github.com/loopling-ai/happywan-api).
 
 ## What you don't pay for
 
-- A failed generation.
-- A deposit or a processing fee: $10 buys $10 of video.
+- A failed generation. It reads `failed` with `ink_charged: 0`.
+- A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
 Clips carry no watermark and are kept 7 days: download them.
 
 ## Need the film, not the clip?
 
-[Studio 1](https://loopling.ai/studio-1) takes one brief and returns the finished film, on the same key.
+[Studio 1](https://loopling.ai/studio-1) takes one brief and returns the finished film, on the same key: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
 
 ---
 
