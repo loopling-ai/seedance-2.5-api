@@ -7,6 +7,8 @@ Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. 
 
 Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included.
 
+Seedance 2.6 and 2.6 Flash are on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p and $0.4790 at 1080p<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+
 ## Made with Seedance 2.5
 
 <a href="https://loopling.ai/developers/models/seedance-2.5"><img src="assets/seedance-2.5-felt-friends.webp" width="640" alt="A felt rabbit in a miniature meadow of paper flowers at morning. Made with Seedance 2.5. Footage: the model's maker"></a>
@@ -34,6 +36,8 @@ The stills play muted on loopling.ai; each clip was made with sound on.
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | 4–30 s |
+| Seedance 2.6 Flash | `seedance-2.6-flash` | – | $0.0781 | $0.1571 | – | 4–30 s |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
@@ -251,6 +255,9 @@ Flash renders 480p and 720p, takes up to 20 references, and costs <!-- prices:st
 
 **What do 1080p and 4K cost on Seedance 2.5?**
 A 5-second clip costs <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days.
+
+**Seedance 2.5 or Seedance 2.6?**
+Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p and 1080p, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p and $0.4790 at 1080p<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 
 **How do I turn an image into a video in Python?**
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
