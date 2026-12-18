@@ -32,8 +32,9 @@ The stills play muted on loopling.ai; each clip was made with sound on.
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
 | HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | 2–45 s |
 | Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | 3–45 s |
+| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | 4–30 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
 <!-- prices:end -->
 
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->.
@@ -56,7 +57,7 @@ Set by your paid top-ups in the 30 days before each request. No contract.
 | From $1,000 | 26% | $0.0760 | $0.1710 | $0.4207 | $0.6761 |
 | From $5,000 | 29% | $0.0729 | $0.1640 | $0.4037 | $0.6487 |
 
-Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 16, 2026.
+Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
 <!-- prices:end -->
 
 ## Quickstart
