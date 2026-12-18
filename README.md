@@ -3,19 +3,27 @@
 **Same model. Less per second.**
 Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
 
-[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation) · [Model page](https://loopling.ai/developers/models/seedance-2.5)
+[Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
 Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included.
 
+## Made with Seedance 2.5
+
+<a href="https://loopling.ai/developers/models/seedance-2.5"><img src="assets/seedance-2.5-felt-friends.webp" width="640" alt="A felt rabbit in a miniature meadow of paper flowers at morning. Made with Seedance 2.5. Footage: the model's maker"></a>
+
+**Felt friends in a morning meadow.** Made with Seedance 2.5, from text alone. The footage is the model maker's own: it plays in the Playground on the [Seedance 2.5 page](https://loopling.ai/developers/models/seedance-2.5), which opens on this prompt, as published with the clip. The still is the maker's and is not covered by this repository's MIT license.
+
+> Generate a 10-second warm and healing stop-motion-style video of small animals. The scene is a handmade miniature grassland set, with soft morning sunlight falling on a small meadow full of wildflowers. The little rabbit and squirrel in the frame have an adorable handmade felt / wool-felt toy texture, fluffy yet with clearly visible handcrafted fibers, and their movements show a subtle frame-by-frame stop-motion feel.
+
 ## Made on loopling
 
-Each clip is the one its model page plays, beside the request that page sends for it. Click a still to open the page.
+Each clip is the one its model page plays, rendered by loopling, beside the request that page sends for it. Click a still to open the page.
 
 | Clip | Request |
 | --- | --- |
-| <a href="https://loopling.ai/developers/models/seedance-2.5-flash"><img src="https://loopling.ai/landing/media/seedance-sample25flash-1280-e82216f5a0.webp" width="320" alt="A paper boat drifting down a neon-lit gutter at night, made with Seedance 2.5 Flash"></a> | **`seedance-2.5-flash`** · `720p` · `16:9` · `10` s · sound on<br><br>*A paper boat drifts down a rain-filled street gutter at night. Neon signs ripple in the water, raindrops ring the surface, the camera glides low beside the boat at water level. Gentle rain and distant city hum.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4) |
-| <a href="https://loopling.ai/developers/models/seedance-2.0"><img src="https://loopling.ai/landing/media/seedance-sample20-1280-0ad4892a86.webp" width="320" alt="An old fisherman hauling a net into a wooden boat on a misty lake at dawn, made with Seedance 2.0"></a> | **`seedance-2.0`** · `720p` · `16:9` · `10` s · sound on<br><br>*At dawn on a misty lake, an old fisherman hauls a net into his wooden boat. Water streams off the mesh and catches the first warm light; the camera pushes in slowly from the bow. Lapping water and creaking oars.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20-1280-h264-32daf24347.mp4) |
-| <a href="https://loopling.ai/developers/models/seedance-2.0-fast"><img src="https://loopling.ai/landing/media/seedance-sample20fast-1280-cb07667d34.webp" width="320" alt="A skateboarder carving a concrete bowl at golden hour, made with Seedance 2.0 Fast"></a> | **`seedance-2.0-fast`** · `720p` · `16:9` · `10` s · sound on<br><br>*Golden hour in an empty concrete skate bowl, one continuous wide shot. A skateboarder carves along the curved wall and pops out over the lip, the whole rider always in frame from head to board. Dust glows in the low sun as the camera tracks alongside at a distance. Wheels rumbling on concrete.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20fast-1280-h264-8eb19dcd03.mp4) |
+| <a href="https://loopling.ai/developers/models/seedance-2.5-flash"><img src="assets/seedance-2.5-flash-paper-boat.webp" width="320" alt="A paper boat drifting down a neon-lit gutter at night, made with Seedance 2.5 Flash"></a> | **`seedance-2.5-flash`** · `720p` · `16:9` · `10` s · sound on<br><br>*A paper boat drifts down a rain-filled street gutter at night. Neon signs ripple in the water, raindrops ring the surface, the camera glides low beside the boat at water level. Gentle rain and distant city hum.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4) |
+| <a href="https://loopling.ai/developers/models/seedance-2.0"><img src="assets/seedance-2.0-fisherman.webp" width="320" alt="An old fisherman hauling a net into a wooden boat on a misty lake at dawn, made with Seedance 2.0"></a> | **`seedance-2.0`** · `720p` · `16:9` · `10` s · sound on<br><br>*At dawn on a misty lake, an old fisherman hauls a net into his wooden boat. Water streams off the mesh and catches the first warm light; the camera pushes in slowly from the bow. Lapping water and creaking oars.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20-1280-h264-32daf24347.mp4) |
+| <a href="https://loopling.ai/developers/models/seedance-2.0-fast"><img src="assets/seedance-2.0-fast-skate-bowl.webp" width="320" alt="A skateboarder carving a concrete bowl at golden hour, made with Seedance 2.0 Fast"></a> | **`seedance-2.0-fast`** · `720p` · `16:9` · `10` s · sound on<br><br>*Golden hour in an empty concrete skate bowl, one continuous wide shot. A skateboarder carves along the curved wall and pops out over the lip, the whole rider always in frame from head to board. Dust glows in the low sun as the camera tracks alongside at a distance. Wheels rumbling on concrete.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20fast-1280-h264-8eb19dcd03.mp4) |
 
 The stills play muted on loopling.ai; each clip was made with sound on.
 
@@ -231,12 +239,11 @@ POST the image's public URL as `first_frame_url`, with `model` and `prompt`, the
 
 ## What it does not take
 
-- No `seed` at 1080p or 4K, or on a draft. Leave it out, or send `-1`.
 - No frames and references in one request (`conflicting_references`).
 - No `adaptive` ratio at 1080p or 4K without a first frame.
 - No watermark: `"watermark": true` is refused.
 
-The other models' limits: [Models & pricing](https://loopling.ai/developers/docs/models). Kling 4.5, MAGI-2 and HappyWan each have their own repository: [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api), [magi-2-api](https://github.com/loopling-ai/magi-2-api), [happywan-api](https://github.com/loopling-ai/happywan-api).
+Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/models).
 
 ## What you don't pay for
 
@@ -246,9 +253,18 @@ The other models' limits: [Models & pricing](https://loopling.ai/developers/docs
 
 Clips carry no watermark and are kept 7 days: download them.
 
-## Need the film, not the clip?
+## Same key, other models
 
-[Studio 1](https://loopling.ai/studio-1) takes one brief and returns the finished film, on the same key: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+<!-- prices:start siblings self=seedance-* -->
+| Model | `model` | From, per second | Length | Code |
+| --- | --- | ---: | --- | --- |
+| MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
+| HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
+| Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
+| Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
+
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
+<!-- prices:end -->
 
 ---
 
