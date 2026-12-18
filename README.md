@@ -48,16 +48,6 @@ US dollars per second of video, pay as you go, audio included. From [`/v1/models
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->.
 Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/docs/models#sec-billing).
 
-The live list, no key needed:
-
-```bash
-curl https://loopling.ai/v1/models
-```
-
-## Top up more. Pay less per second.
-
-Set by your paid top-ups in the 30 days before each request. No contract.
-
 <!-- prices:start volume model=seedance-2.5 -->
 | Paid top-ups in the last 30 days | Below list | 480p | 720p | 1080p | 4K |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -67,6 +57,36 @@ Set by your paid top-ups in the 30 days before each request. No contract.
 
 Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 18, 2026.
 <!-- prices:end -->
+
+The live list, no key needed:
+
+```bash
+curl https://loopling.ai/v1/models
+```
+
+## At a glance
+
+| | Seedance 2.5 |
+| --- | --- |
+| `model` | `seedance-2.5`. Also here: `seedance-2.5-flash`, `seedance-2.0`, `seedance-2.0-fast`, `seedance-2.0-mini` |
+| Length | 4–30 s, whole seconds (5 when you leave it out) |
+| Resolution | `480p`, `720p`, `1080p` or `4k` (`720p` when you leave it out) |
+| Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `adaptive` |
+| Starts from | Text, a first frame, a first and a last frame, or references |
+| References | Up to 50: 30 images, 10 videos, 10 audio. Frames or references, not both |
+| Edit and extend | `task: "edit"` changes a clip, `task: "extend"` continues it. Both need a prompt, up to 3,600 characters |
+| Drafts | `draft: true` renders at 480p. Promote the one you keep to 1080p or 4K within 14 days |
+| Prompt | Up to 4,000 characters. Optional with a first frame or an image or video reference |
+| Sound | On, unless you send `generate_audio: false` |
+
+## What it does not take
+
+- No frames and references in one request (`conflicting_references`).
+- No `adaptive` ratio at 1080p or 4K without a first frame; on Seedance 2.5 Flash, at no resolution without one.
+- No audio references alone on Seedance 2.0, 2.0 Fast and 2.0 Mini: send an image or a video beside them (`reference_limit`).
+- No watermark: `"watermark": true` is refused.
+
+Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/models).
 
 ## Quickstart
 
@@ -94,13 +114,14 @@ s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
   s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r .status)
+    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
 done
 
-# 3. Download the MP4.
+# 3. Download the MP4, or say how it ended.
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o lantern.mp4
+[ -z "$ID" ] || [ "$s" = succeeded ] || echo "Generation $ID ended: $s"
 ```
 
 ### Python
@@ -131,7 +152,9 @@ generation_id = res.json()["id"]
 
 # 2. Poll
 while True:
-    gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+    poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    poll.raise_for_status()
+    gen = poll.json()
     if gen["status"] == "succeeded":
         break
     if gen["status"] in ("failed", "cancelled"):
@@ -173,7 +196,9 @@ if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
 // 2. Poll
 let gen
 for (;;) {
-  gen = await (await fetch(`${API}/${generation.id}`, { headers })).json()
+  const poll = await fetch(`${API}/${generation.id}`, { headers })
+  gen = await poll.json()
+  if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
   if (gen.status === 'failed' || gen.status === 'cancelled') throw new Error(gen.error?.message ?? gen.status)
   await new Promise((r) => setTimeout(r, 5000))
@@ -227,23 +252,6 @@ A 5-second clip costs <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480
 
 **How do I turn an image into a video in Python?**
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
-
-## What it takes
-
-- **Text.** A prompt, up to 4,000 characters.
-- **Frames.** `first_frame_url`, and `last_frame_url` with it.
-- **References.** Up to 30 images, 10 videos and 10 audio files on Seedance 2.5, 50 in all. Frames or references, not both.
-- **Edit and extend.** `task: "edit"` changes a clip. `task: "extend"` continues it.
-- **Drafts.** `draft: true` renders at 480p. Promote the one you keep to 1080p or 4K within 14 days.
-- **Length.** 4–30 s, in whole seconds. Six fixed aspect ratios, or `adaptive`.
-
-## What it does not take
-
-- No frames and references in one request (`conflicting_references`).
-- No `adaptive` ratio at 1080p or 4K without a first frame.
-- No watermark: `"watermark": true` is refused.
-
-Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/models).
 
 ## What you don't pay for
 
