@@ -14,7 +14,7 @@ const res = await fetch(API, {
     model: 'seedance-2.5',
     prompt: 'A paper lantern drifting over a night harbour, slow dolly in',
     aspect_ratio: '16:9',
-    resolution: '1080p',
+    resolution: '720p',
     duration: 5,
   }),
 })

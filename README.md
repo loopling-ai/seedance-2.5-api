@@ -103,7 +103,7 @@ R=$(curl -s https://loopling.ai/v1/video/generations \
     "model": "seedance-2.5",
     "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
     "aspect_ratio": "16:9",
-    "resolution": "1080p",
+    "resolution": "720p",
     "duration": 5
   }')
 ID=$(echo "$R" | jq -r '.id // empty')
@@ -143,7 +143,7 @@ res = requests.post(
         "model": "seedance-2.5",
         "prompt": "A paper lantern drifting over a night harbour, slow dolly in",
         "aspect_ratio": "16:9",
-        "resolution": "1080p",
+        "resolution": "720p",
         "duration": 5,
     },
 )
@@ -186,7 +186,7 @@ const res = await fetch(API, {
     model: 'seedance-2.5',
     prompt: 'A paper lantern drifting over a night harbour, slow dolly in',
     aspect_ratio: '16:9',
-    resolution: '1080p',
+    resolution: '720p',
     duration: 5,
   }),
 })
@@ -223,15 +223,17 @@ res = requests.post(
     headers={"Authorization": f"Bearer {os.environ['LOOPLING_API_KEY']}"},
     json={
         "model": "seedance-2.5",
-        "prompt": "The lantern lifts off the water and drifts toward the masts",
-        "first_frame_url": "https://example.com/lantern.jpg",
-        "resolution": "720p",
+        "prompt": "The paper boat drifts across the puddle as rain begins to fall and the neon reflections ripple",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/seedance-2.5-api/main/assets/seedance-2.5-flash-paper-boat.webp",
+        "resolution": "480p",
         "duration": 5,
     },
 )
 res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
+
+As pasted, 5 seconds at 480p: <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end -->. The frame is a still we host; put your own link in its place.
 
 Leave `aspect_ratio` out and the first frame sets the shape. A fixed ratio center-crops the frame to it.
 

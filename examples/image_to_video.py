@@ -1,6 +1,7 @@
 """Image to video on Seedance 2.5. Needs LOOPLING_API_KEY and the requests package.
 
 The clip opens on the image at first_frame_url, a public http(s) image.
+The one here is a still from this repository: put your own link in its place.
 """
 import os
 import time
@@ -15,9 +16,9 @@ res = requests.post(
     headers=HEADERS,
     json={
         "model": "seedance-2.5",
-        "prompt": "The lantern lifts off the water and drifts toward the masts",
-        "first_frame_url": "https://example.com/lantern.jpg",
-        "resolution": "720p",
+        "prompt": "The paper boat drifts across the puddle as rain begins to fall and the neon reflections ripple",
+        "first_frame_url": "https://raw.githubusercontent.com/loopling-ai/seedance-2.5-api/main/assets/seedance-2.5-flash-paper-boat.webp",
+        "resolution": "480p",
         "duration": 5,
     },
 )
@@ -34,5 +35,5 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-with open("lantern-from-image.mp4", "wb") as f:
+with open("boat-from-image.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
