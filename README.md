@@ -34,7 +34,7 @@ The stills play muted on loopling.ai; each clip was made with sound on.
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | 4–15 s |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | 4–15 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | 4–15 s |
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | 4–30 s |
@@ -74,9 +74,9 @@ curl https://loopling.ai/v1/models
 | Aspect ratio | `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `adaptive` |
 | Starts from | Text, a first frame, a first and a last frame, or references |
 | References | Up to 50: 30 images, 10 videos, 10 audio. Frames or references, not both |
-| Edit and extend | `task: "edit"` changes a clip, `task: "extend"` continues it. Both need a prompt, up to 3,600 characters |
+| Edit and extend | `task: "edit"` changes a clip, `task: "extend"` continues it. Both need a prompt, up to <!-- prices:start chars model=seedance-2.5 with=task -->14,600<!-- prices:end --> characters |
 | Drafts | `draft: true` renders at 480p. Promote the one you keep to 1080p or 4K within 14 days |
-| Prompt | Up to 4,000 characters. Optional with a first frame or an image or video reference |
+| Prompt | Up to <!-- prices:start chars model=seedance-2.5 -->15,000<!-- prices:end --> characters. Optional with a first frame or an image or video reference |
 | Sound | On, unless you send `generate_audio: false` |
 
 ## What it does not take
