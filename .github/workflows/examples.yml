@@ -1,7 +1,7 @@
 name: Examples parse
 
-# Every example file and every code block in the README must parse, so a broken paste never ships.
-# No key and no API call: python compile, node --check, bash -n and shellcheck.
+# Every example file and every code block in the README and docs/ must parse, and every link must open, so a broken paste never ships.
+# No key and no API call: python compile, node --check, bash -n, shellcheck, and each link read once.
 
 on:
   push:
@@ -23,5 +23,5 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - name: Example files and README code blocks parse
-        run: python3 scripts/check_examples.py README.md
+      - name: Example files, code blocks and links
+        run: python3 scripts/check_examples.py README.md docs/*.md

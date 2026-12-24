@@ -244,6 +244,12 @@ As pasted, 5 seconds at 480p: <!-- prices:start cost model=seedance-2.5 resoluti
 
 Leave `aspect_ratio` out and the first frame sets the shape. A fixed ratio center-crops the frame to it.
 
+## Guides
+
+[Text to video](docs/text-to-video.md) · [Image to video](docs/image-to-video.md) · [References](docs/references.md) · [Extend and edit](docs/extend-and-edit.md) · [Drafts](docs/drafts.md) · [Sound](docs/sound.md) · [Resolution and length](docs/size-and-length.md) · [Longer than 30 seconds](docs/longer-videos.md) · [Prompts](docs/prompts.md) · [Pricing](docs/pricing.md) · [From Seedance 2.0](docs/from-seedance-2.0.md) · [Errors](docs/errors.md)
+
+For every Seedance model: [polling and webhooks](https://github.com/loopling-ai/seedance-api/blob/main/docs/polling-and-webhooks.md), [errors and retries](https://github.com/loopling-ai/seedance-api/blob/main/docs/errors-and-retries.md), [rate limits](https://github.com/loopling-ai/seedance-api/blob/main/docs/rate-limits.md) and [moving from another API](https://github.com/loopling-ai/seedance-api/blob/main/docs/migrate.md), in [seedance-api](https://github.com/loopling-ai/seedance-api).
+
 ## Examples
 
 The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.py`](examples/quickstart.py), [`quickstart.mjs`](examples/quickstart.mjs) and [`image_to_video.py`](examples/image_to_video.py).

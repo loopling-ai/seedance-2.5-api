@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Prove that every example parses and runs as pasted: the files in the repository and the code blocks in its Markdown.
 
-    python3 scripts/check_examples.py [--offline] [README.md ...]
+    python3 scripts/check_examples.py [--offline] [README.md docs/*.md ...]     (no file named: every Markdown file)
 
 Nothing here calls the API or needs a key. It checks that
-  - every tracked *.py compiles, every *.mjs passes `node --check`, every *.sh passes `bash -n`
+  - every tracked *.py compiles, every *.mjs and *.js passes `node --check` (as an ES module), every *.sh passes `bash -n`
     (and `shellcheck` at warning level, when it is installed);
   - every fenced block in the Markdown files does too: python, bash / sh, javascript / js and json;
   - no example names a placeholder link (example.com and the like): an example is a file under `examples/` or
     `example_workflows/`, or a fenced block in the Markdown files;
   - every link an example names answers 200, and a link that ends in an image, video or audio extension
     is that kind of file by its first bytes. Links into the API itself (`/v1/...`) need a key and are not fetched.
-    `--offline` skips the fetching and keeps the rest.
+    `--offline` skips the fetching and keeps the rest;
+  - every relative link in the Markdown files opens: the file is in the repository, and the heading a `#` names is on
+    that page.
 
 Standard library only. Exits non-zero and names each block, file or link that fails.
 """
@@ -36,7 +38,7 @@ EXAMPLE_DIRS = {"examples", "example_workflows"}
 EXAMPLE_SUFFIXES = (".py", ".mjs", ".js", ".sh", ".json")
 URL = re.compile(r"""https?://[^\s"'`<>\\)\]|]+""")
 PLACEHOLDER_HOST = re.compile(
-    r"(^|\.)(example\.(com|org|net)|example|test|invalid|localhost)$|^127\.|^0\.0\.0\.0$|your[-_]?(domain|site|host|bucket|cdn)"
+    r"(^|\.)(example\.(com|org|net)|example|test|invalid)$|^0\.0\.0\.0$|your[-_]?(domain|site|host|bucket|cdn)"
 )
 USER_AGENT = "loopling-examples-check/1.0 (+https://github.com/loopling-ai)"
 IMAGE, VIDEO, AUDIO = "an image", "a video", "an audio file"
@@ -95,6 +97,41 @@ def check_block(lang: str, source: str, name: str) -> str | None:
     return None
 
 
+def headings_of(text: str) -> set[str]:
+    """The anchors GitHub gives a page's headings."""
+    anchors: set[str] = set()
+    for line in FENCE.sub("", text).splitlines():
+        match = re.match(r"#{1,6}\s+(.*?)\s*#*$", line)
+        if not match:
+            continue
+        words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", match.group(1)).replace("`", "").lower()
+        slug = re.sub(r"[^\w\- ]", "", words).replace(" ", "-")
+        n, anchor = 0, slug
+        while anchor in anchors:
+            n += 1
+            anchor = f"{slug}-{n}"
+        anchors.add(anchor)
+    return anchors
+
+
+def broken_relative_links(path: str, text: str) -> list[str]:
+    """Every relative link on a page that names no file here, or a heading its page does not have."""
+    broken = []
+    for match in re.finditer(r"\]\(([^)\s]+)\)", FENCE.sub("", text)):
+        target = match.group(1)
+        if re.match(r"[a-z][a-z0-9+.-]*:", target):
+            continue
+        name, _, anchor = target.partition("#")
+        where = os.path.normpath(os.path.join(os.path.dirname(path), name)) if name else path
+        if not os.path.exists(where):
+            broken.append(f"{path}: {target} is not in the repository")
+        elif anchor and where.endswith(".md"):
+            with open(where, encoding="utf-8") as f:
+                if anchor not in headings_of(f.read()):
+                    broken.append(f"{path}: {target} names no heading of {where}")
+    return broken
+
+
 def links_in(source: str) -> list[str]:
     """Every http(s) link in a piece of example code, without the punctuation that ends a sentence around it."""
     found = []
@@ -112,7 +149,10 @@ def is_placeholder(link: str) -> bool:
 
 
 def is_api_call(link: str) -> bool:
+    """A call into the API, or to the server the example itself starts on this machine: neither is fetched."""
     parts = urllib.parse.urlsplit(link)
+    if parts.hostname in ("127.0.0.1", "localhost"):
+        return True
     return parts.path == "/v1" or parts.path.startswith("/v1/")
 
 
@@ -188,6 +228,12 @@ def main(argv: list[str]) -> int:
         checked += 1
         if why:
             failures.append(f"{path}: {why}")
+    for path in tracked(".js"):
+        with open(path, encoding="utf-8") as f:
+            why = check_with(["node", "--check"], f.read(), ".mjs")
+        checked += 1
+        if why:
+            failures.append(f"{path}: {why}")
     for path in tracked(".sh"):
         why = run(["bash", "-n", path])
         if not why and shutil.which("shellcheck"):
@@ -208,9 +254,11 @@ def main(argv: list[str]) -> int:
             for link in links_in(f.read()):
                 links.setdefault(link, []).append(path)
 
-    for path in argv or ["README.md"]:
+    link_failures: list[str] = []
+    for path in argv or [os.path.normpath(p) for p in tracked(".md")]:
         with open(path, encoding="utf-8") as f:
             text = f.read()
+        link_failures += broken_relative_links(path, text)
         for n, match in enumerate(FENCE.finditer(text), 1):
             lang, source = match.group(1).lower(), match.group(2)
             line = text.count("\n", 0, match.start()) + 1
@@ -223,7 +271,6 @@ def main(argv: list[str]) -> int:
             if why:
                 failures.append(f"{path}:{line} ({lang} block {n}): {why}")
 
-    link_failures: list[str] = []
     fetched = 0
     for link, places in links.items():
         if is_placeholder(link):
