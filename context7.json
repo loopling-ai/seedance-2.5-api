@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/loopling-ai/seedance-2.5-api",
+  "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "Seedance 2.5 API",
   "description": "Generate video with Seedance 2.5 by REST API: 4 to 30 seconds at 480p to 4K, from text, frames or up to 50 references, with sound, drafts you can promote, extend and edit, in curl, Python and Node.",
   "excludeFolders": [
