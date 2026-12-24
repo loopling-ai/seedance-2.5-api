@@ -29,7 +29,7 @@ Each clip is the one its model page plays, rendered by loopling, beside the requ
 
 The stills play muted on loopling.ai; each clip was made with sound on.
 
-## Price per second
+## Seedance 2.5 API price per second
 
 <!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
@@ -256,19 +256,48 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What does the Seedance 2.5 API cost per second?**
+### What is Seedance 2.5?
+
+Seedance 2.5 is ByteDance's video model. It turns text, a first frame, a first and a last frame, or up to 50 references into a clip of 4–30 seconds at up to 4K, with sound on or off. On the loopling API, its model id is `seedance-2.5`.
+
+### What does the Seedance 2.5 API cost per second?
+
 Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
 
-**Seedance 2.5 Flash or Seedance 2.5?**
+### What is the lowest Seedance 2.5 API price on loopling?
+
+<!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
+
+### What does a 5-second or 10-second Seedance 2.5 video cost?
+
+A 5-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=10 -->$0.80 at 480p, $1.78 at 720p, $4.38 at 1080p and $7.04 at 4K<!-- prices:end -->. Pay as you go, audio included. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days: [Drafts](docs/drafts.md).
+
+### What does $10 buy?
+
+About <!-- prices:start buys model=seedance-2.5 usd=10 -->126 seconds at 480p, 56 at 720p, 22 at 1080p or 14 at 4K<!-- prices:end -->. $10 is the smallest top-up.
+
+### How do I get a Seedance 2.5 API key?
+
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "seedance-2.5"` to `POST /v1/video/generations`. Step by step: [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access).
+
+### Seedance 2.5 Flash or Seedance 2.5?
+
 Flash renders 480p and 720p, takes up to 20 references, and costs <!-- prices:start line model=seedance-2.5-flash -->$0.0517 a second at 480p and $0.1164 at 720p<!-- prices:end -->. Seedance 2.5 adds 1080p and 4K and up to 50 references; both run 4–30 s.
 
-**What do 1080p and 4K cost on Seedance 2.5?**
-A 5-second clip costs <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days.
+### Seedance 2.5 or Seedance 2.6?
 
-**Seedance 2.5 or Seedance 2.6?**
 Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p, 1080p and 4K, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 
-**How do I turn an image into a video in Python?**
+### Can Seedance 2.5 extend or edit a video?
+
+Yes: send the clip as `video_url` with `"task": "extend"` or `"task": "edit"` and a prompt. [Extend and edit](docs/extend-and-edit.md).
+
+### Can I call Seedance 2.5 from Python or ComfyUI?
+
+Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.5"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `seedance-2.5` in their model dropdown and run on the same API key.
+
+### How do I turn an image into a video in Python?
+
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
 
 ## What you don't pay for
