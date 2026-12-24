@@ -1,13 +1,13 @@
 # Seedance 2.5 API
 
+Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included. 23% below official pay as you go, 29% from $5,000 of top-ups in 30 days.
+
 **Same model. Less per second.**
 Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included.
-
-Seedance 2.6 and 2.6 Flash are on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, and so is 2.6 Flash: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 
 ## Made with Seedance 2.5
 
@@ -168,7 +168,7 @@ while True:
         raise RuntimeError((gen.get("error") or {}).get("message", gen["status"]))
     time.sleep(5)
 
-# 3. Download. The link is signed for 15 minutes.
+# 3. Download. The link is valid for 7 days.
 with open("lantern.mp4", "wb") as f:
     f.write(requests.get(gen["video"]["url"]).content)
 ```
@@ -211,7 +211,7 @@ for (;;) {
   await new Promise((r) => setTimeout(r, 5000))
 }
 
-// 3. Download. The link is signed for 15 minutes.
+// 3. Download. The link is valid for 7 days.
 const file = await fetch(gen.video.url)
 await fs.promises.writeFile('lantern.mp4', Buffer.from(await file.arrayBuffer()))
 ```
@@ -260,7 +260,7 @@ Flash renders 480p and 720p, takes up to 20 references, and costs <!-- prices:st
 A 5-second clip costs <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days.
 
 **Seedance 2.5 or Seedance 2.6?**
-Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p and 1080p, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p, 1080p and 4K, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 
 **How do I turn an image into a video in Python?**
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
@@ -271,7 +271,7 @@ POST the image's public URL as `first_frame_url`, with `model` and `prompt`, the
 - A deposit or a processing fee.
 - Credit that expires. Yours doesn't.
 
-Clips carry no watermark and are kept 7 days: download them.
+Clips carry no watermark and are kept until you delete them.
 
 ## Same key, other models
 
