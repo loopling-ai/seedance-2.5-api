@@ -7,7 +7,7 @@ Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. 
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, and so is 2.6 Flash: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, and so is 2.6 Flash: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api). Seedance 2.0, 2.0 Fast and 2.0 Mini: [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api).
 
 ## Made with Seedance 2.5
 
@@ -16,18 +16,6 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 **Felt friends in a morning meadow.** Made with Seedance 2.5, from text alone. The footage is the model maker's own: it plays in the Playground on the [Seedance 2.5 page](https://loopling.ai/developers/models/seedance-2.5), which opens on this prompt, as published with the clip. The still is the maker's and is not covered by this repository's MIT license.
 
 > Generate a 10-second warm and healing stop-motion-style video of small animals. The scene is a handmade miniature grassland set, with soft morning sunlight falling on a small meadow full of wildflowers. The little rabbit and squirrel in the frame have an adorable handmade felt / wool-felt toy texture, fluffy yet with clearly visible handcrafted fibers, and their movements show a subtle frame-by-frame stop-motion feel.
-
-## Made on loopling
-
-Each clip is the one its model page plays, rendered by loopling, beside the request that page sends for it. Click a still to open the page.
-
-| Clip | Request |
-| --- | --- |
-| <a href="https://loopling.ai/developers/models/seedance-2.5-flash"><img src="assets/seedance-2.5-flash-paper-boat.webp" width="320" alt="A paper boat drifting down a neon-lit gutter at night, made with Seedance 2.5 Flash"></a> | **`seedance-2.5-flash`** · `720p` · `16:9` · `10` s · sound on<br><br>*A paper boat drifts down a rain-filled street gutter at night. Neon signs ripple in the water, raindrops ring the surface, the camera glides low beside the boat at water level. Gentle rain and distant city hum.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample25flash-1280-h264-7f0a97163e.mp4) |
-| <a href="https://loopling.ai/developers/models/seedance-2.0"><img src="assets/seedance-2.0-fisherman.webp" width="320" alt="An old fisherman hauling a net into a wooden boat on a misty lake at dawn, made with Seedance 2.0"></a> | **`seedance-2.0`** · `720p` · `16:9` · `10` s · sound on<br><br>*At dawn on a misty lake, an old fisherman hauls a net into his wooden boat. Water streams off the mesh and catches the first warm light; the camera pushes in slowly from the bow. Lapping water and creaking oars.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20-1280-h264-32daf24347.mp4) |
-| <a href="https://loopling.ai/developers/models/seedance-2.0-fast"><img src="assets/seedance-2.0-fast-skate-bowl.webp" width="320" alt="A skateboarder carving a concrete bowl at golden hour, made with Seedance 2.0 Fast"></a> | **`seedance-2.0-fast`** · `720p` · `16:9` · `10` s · sound on<br><br>*Golden hour in an empty concrete skate bowl, one continuous wide shot. A skateboarder carves along the curved wall and pops out over the lip, the whole rider always in frame from head to board. Dust glows in the low sun as the camera tracks alongside at a distance. Wheels rumbling on concrete.*<br><br>[Watch the MP4](https://loopling.ai/landing/media/seedance-sample20fast-1280-h264-8eb19dcd03.mp4) |
-
-The stills play muted on loopling.ai; each clip was made with sound on.
 
 ## Seedance 2.5 API price per second
 
@@ -268,7 +256,7 @@ Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$
 
 ### What is the lowest Seedance 2.5 API price on loopling?
 
-<!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
+It is <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
 
 ### What does a 5-second or 10-second Seedance 2.5 video cost?
 
