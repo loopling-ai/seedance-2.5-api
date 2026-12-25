@@ -37,7 +37,7 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
 <!-- prices:end -->
 
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->.
@@ -50,7 +50,7 @@ Text-to-video and image-to-video cost the same. With a reference video, [other r
 | From $1,000 | 26% | $0.0760 | $0.1710 | $0.4207 | $0.6761 |
 | From $5,000 | 29% | $0.0729 | $0.1640 | $0.4037 | $0.6487 |
 
-Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
 <!-- prices:end -->
 
 What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
@@ -290,6 +290,27 @@ Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.5
 
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
 
+### Can I use my OpenAI SDK or OpenRouter code with Seedance 2.5?
+
+Yes. Change three lines: the address, the key and the model.
+
+```python
+import os
+
+from openai import OpenAI
+
+client = OpenAI(base_url="https://loopling.ai/v1", api_key=os.environ["LOOPLING_API_KEY"])
+video = client.videos.create_and_poll(
+    model="seedance-2.5",
+    prompt="A paper lantern drifting over a night harbour, slow dolly in",
+    seconds="8",
+    size="1280x720",
+)
+client.videos.download_content(video.id).write_to_file("lantern.mp4")
+```
+
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->. Code for OpenRouter keeps its request: send it to `https://loopling.ai/v1/videos` with `"model": "seedance-2.5"`. Both, step by step: [openai-compatible-video-api](https://github.com/loopling-ai/openai-compatible-video-api).
+
 ## What you don't pay for
 
 - A failed generation. It reads `failed` with `ink_charged: 0`.
@@ -311,7 +332,7 @@ Clips carry no watermark and are kept until you delete them.
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 25, 2026.
 <!-- prices:end -->
 
 Images on the same key: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
