@@ -85,4 +85,4 @@ At 720p this minute costs three 20-second clips: <!-- prices:start cost model=se
 - Sound starts afresh in each clip. For one track under the whole film, render with `"generate_audio": false` and lay it in afterwards.
 - For the same face over many shots, use [reference images](references.md) and cut between shots instead of joining them.
 
-A whole film from one brief, 15 seconds and up, planned and cut for you: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
+A whole film from your script or a brief, 15 seconds and up, planned and cut for you: [ai-film-generator-api](https://github.com/loopling-ai/ai-film-generator-api).
