@@ -301,7 +301,7 @@ Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.5
 
 ### How do I turn an image into a video in Python?
 
-POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
+POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python). Every model on this key that takes a picture, and its price a second: [Image to video API](https://loopling.ai/developers/guides/image-to-video-api).
 
 ### Can I use code written for the official Seedance 2.5 API?
 
