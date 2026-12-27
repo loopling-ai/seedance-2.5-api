@@ -1,6 +1,6 @@
 # Seedance 2.5 API
 
-Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included. <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below official pay as you go, <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
+Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, audio included: <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below the official price.
 
 **Same model. Less per second.**
 Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
@@ -19,39 +19,21 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 
 ## Seedance 2.5 API price per second
 
-<!-- prices:start table models=all -->
-| Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
-| Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
-| Seedance 2.6 | `seedance-2.6` | – | $0.1690 | $0.4790 | – | $0.7783 | 4–30 s |
-| Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 | $0.0781 | $0.1571 | – | – | 4–30 s |
-| Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | – | 4–30 s |
-| Kling 4.5 | `kling-4.5` | $0.0295 | – | $0.1398 | – | – | 3–45 s |
-| Kling 4.0 | `kling-4.0` | – | $0.0905 | $0.1355 | – | – | 4–30 s |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | – | 4–15 s |
-| HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | – | 2–45 s |
-| MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
-| Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | – | $0.7035 | 4–30 s |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
+<!-- prices:start official models=seedance-2.5,seedance-2.5-flash -->
+| Model | Resolution | Official price | loopling | Below official |
+| --- | --- | ---: | ---: | ---: |
+| Seedance 2.5 | 480p | $0.1028 | $0.0775 | 24% |
+| Seedance 2.5 | 720p | $0.2311 | $0.1745 | 24% |
+| Seedance 2.5 | 1080p | $0.5686 | $0.4150 | 27% |
+| Seedance 2.5 | 4K | $0.9137 | $0.7035 | 23% |
+| Seedance 2.5 Flash | 480p | $0.0673 | $0.0517 | 23% |
+| Seedance 2.5 Flash | 720p | $0.1512 | $0.1164 | 23% |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
 <!-- prices:end -->
 
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->.
 Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/docs/models#sec-billing).
-
-<!-- prices:start volume model=seedance-2.5 -->
-| Paid top-ups in the last 30 days | Below list | 480p | 720p | 1080p | 4K |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Pay as you go | 23% to 27% | $0.0775 | $0.1745 | $0.4150 | $0.7035 |
-| From $1,000 | 26% to 27% | $0.0760 | $0.1710 | $0.4150 | $0.6761 |
-| From $5,000 | 29% | $0.0729 | $0.1640 | $0.4037 | $0.6487 |
-
-Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
-<!-- prices:end -->
 
 What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
 
@@ -265,15 +247,15 @@ Seedance 2.5 is ByteDance's video model. It turns text, a first frame, a first a
 
 ### What does the Seedance 2.5 API cost per second?
 
-Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
+Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
 
-### What is the lowest Seedance 2.5 API price on loopling?
+### How much below the official price is Seedance 2.5 on loopling?
 
-It is <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26% to 27%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
+<!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end -->, by size: [both prices side by side](#seedance-25-api-price-per-second).
 
 ### What does a 5-second or 10-second Seedance 2.5 video cost?
 
-A 5-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=10 -->$0.78 at 480p, $1.75 at 720p, $4.15 at 1080p and $7.04 at 4K<!-- prices:end -->. Pay as you go, audio included. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days: [Drafts](docs/drafts.md).
+A 5-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=10 -->$0.78 at 480p, $1.75 at 720p, $4.15 at 1080p and $7.04 at 4K<!-- prices:end -->. Audio included. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days: [Drafts](docs/drafts.md).
 
 ### What does $10 buy?
 
