@@ -1,13 +1,13 @@
 # Seedance 2.5 API
 
-Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included. 23% below official pay as you go, 29% from $5,000 of top-ups in 30 days.
+Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go, audio included. <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below official pay as you go, <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> from $5,000 of top-ups in 30 days.
 
 **Same model. Less per second.**
 Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, and so is 2.6 Flash: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api). Seedance 2.0, 2.0 Fast and 2.0 Mini: [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api).
+Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, and so is 2.6 Flash: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api). Seedance 2.0, 2.0 Fast and 2.0 Mini: [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api).
 
 ## Made with Seedance 2.5
 
@@ -22,35 +22,35 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 <!-- prices:start table models=all -->
 | Model | `model` | 480p | 720p | 1080p | 2K | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0273 | $0.0547 | $0.1095 | $0.2053 | – | 4–60 s |
+| PixVerse V7 | `pixverse-v7` | $0.0270 | $0.0540 | $0.1080 | $0.2025 | – | 4–60 s |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | – | $0.0535 | $0.0802 | – | $0.1605 | 3–15 s |
-| Seedance 2.6 | `seedance-2.6` | – | $0.1945 | $0.4790 | – | $0.7783 | 4–30 s |
+| Seedance 2.6 | `seedance-2.6` | – | $0.1690 | $0.4790 | – | $0.7783 | 4–30 s |
 | Seedance 2.6 Flash | `seedance-2.6-flash` | $0.0384 | $0.0781 | $0.1571 | – | – | 4–30 s |
 | Muse Video 2 | `muse-video-2` | – | $0.0616 | – | – | – | 4–30 s |
 | Kling 4.5 | `kling-4.5` | $0.0377 | – | $0.1516 | – | – | 3–45 s |
-| Kling 4.0 | `kling-4.0` | – | $0.1208 | $0.1809 | – | – | 4–30 s |
+| Kling 4.0 | `kling-4.0` | – | $0.0905 | $0.1355 | – | – | 4–30 s |
 | Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 | $0.0582 | – | – | – | 4–15 s |
 | HappyWan | `happywan` | $0.0385 | $0.0770 | $0.1540 | – | – | 2–45 s |
 | MAGI-2 | `magi-2` | – | – | $0.0616 | – | – | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | – | 4–30 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | – | $0.7035 | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | – | $0.7035 | 4–30 s |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | – | $0.5987 | 4–15 s |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 | $0.0931 | – | – | – | 4–15 s |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 | $0.0810 | – | – | – | 4–15 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
-A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->.
+A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->.
 Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/docs/models#sec-billing).
 
 <!-- prices:start volume model=seedance-2.5 -->
 | Paid top-ups in the last 30 days | Below list | 480p | 720p | 1080p | 4K |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pay as you go | 23% | $0.0791 | $0.1779 | $0.4378 | $0.7035 |
-| From $1,000 | 26% | $0.0760 | $0.1710 | $0.4207 | $0.6761 |
+| Pay as you go | 23% to 27% | $0.0775 | $0.1745 | $0.4150 | $0.7035 |
+| From $1,000 | 26% to 27% | $0.0760 | $0.1710 | $0.4150 | $0.6761 |
 | From $5,000 | 29% | $0.0729 | $0.1640 | $0.4037 | $0.6487 |
 
-Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+Seedance 2.5, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
@@ -243,7 +243,7 @@ res.raise_for_status()
 print(res.json()["id"])  # poll it as in the quickstart
 ```
 
-As pasted, 5 seconds at 480p: <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.40<!-- prices:end -->. The frame is a still we host; put your own link in its place.
+As pasted, 5 seconds at 480p: <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 -->$0.39<!-- prices:end -->. The frame is a still we host; put your own link in its place.
 
 Leave `aspect_ratio` out and the first frame sets the shape. A fixed ratio center-crops the frame to it.
 
@@ -265,19 +265,19 @@ Seedance 2.5 is ByteDance's video model. It turns text, a first frame, a first a
 
 ### What does the Seedance 2.5 API cost per second?
 
-Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0791 a second at 480p, $0.1779 at 720p, $0.4378 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
+Pay as you go, Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
 
 ### What is the lowest Seedance 2.5 API price on loopling?
 
-It is <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
+It is <!-- prices:start below model=seedance-2.5 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.5 tier=volume_5k -->26% to 27%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-25-api-price-per-second).
 
 ### What does a 5-second or 10-second Seedance 2.5 video cost?
 
-A 5-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=5 -->$0.40 at 480p, $0.89 at 720p, $2.19 at 1080p and $3.52 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=10 -->$0.80 at 480p, $1.78 at 720p, $4.38 at 1080p and $7.04 at 4K<!-- prices:end -->. Pay as you go, audio included. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days: [Drafts](docs/drafts.md).
+A 5-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.5 seconds=10 -->$0.78 at 480p, $1.75 at 720p, $4.15 at 1080p and $7.04 at 4K<!-- prices:end -->. Pay as you go, audio included. To save on takes, render a 480p draft (`"draft": true`) and promote the one you keep to 1080p or 4K within 14 days: [Drafts](docs/drafts.md).
 
 ### What does $10 buy?
 
-About <!-- prices:start buys model=seedance-2.5 usd=10 -->126 seconds at 480p, 56 at 720p, 22 at 1080p or 14 at 4K<!-- prices:end -->. $10 is the smallest top-up.
+About <!-- prices:start buys model=seedance-2.5 usd=10 -->129 seconds at 480p, 57 at 720p, 24 at 1080p or 14 at 4K<!-- prices:end -->. $10 is the smallest top-up.
 
 ### How do I get a Seedance 2.5 API key?
 
@@ -289,7 +289,7 @@ Flash renders 480p and 720p, takes up to 20 references, and costs <!-- prices:st
 
 ### Seedance 2.5 or Seedance 2.6?
 
-Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p, 1080p and 4K, at <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
+Both are on the same key, and the request is the same. Seedance 2.5 renders 480p to 4K and has a draft mode. Seedance 2.6 renders 720p, 1080p and 4K, at <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->: [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api).
 
 ### Can Seedance 2.5 extend or edit a video?
 
@@ -322,7 +322,7 @@ curl https://loopling.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->. What it reads and what it refuses: [Seedance format](https://loopling.ai/developers/docs/seedance-format).
+Read the task at the same path with its `id` at the end, until `status` is `succeeded`. The clip is at `content.video_url`. As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.40<!-- prices:end -->. What it reads and what it refuses: [Seedance format](https://loopling.ai/developers/docs/seedance-format).
 
 ### Can I use my OpenAI, OpenRouter, Replicate or fal code with Seedance 2.5?
 
@@ -343,7 +343,7 @@ video = client.videos.create_and_poll(
 client.videos.download_content(video.id).write_to_file("lantern.mp4")
 ```
 
-As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.43<!-- prices:end -->. Code for [OpenRouter](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md), [Replicate](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/replicate-alternative-for-video-generation.md) or [fal](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/fal-ai-alternative-for-video-generation.md) changes two, the address and the key, and the model keeps its name.
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=8 -->$1.40<!-- prices:end -->. Code for [OpenRouter](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/openrouter-video-generation-alternative.md), [Replicate](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/replicate-alternative-for-video-generation.md) or [fal](https://github.com/loopling-ai/openai-compatible-video-api/blob/main/docs/fal-ai-alternative-for-video-generation.md) changes two, the address and the key, and the model keeps its name.
 
 ## What you don't pay for
 
@@ -358,15 +358,15 @@ Clips carry no watermark and are kept until you delete them.
 <!-- prices:start siblings self=seedance-* -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
-| PixVerse V7 | `pixverse-v7` | $0.0273 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
+| PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
-| Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
+| Kling 4.0 | `kling-4.0` | $0.0905 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 26, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 Images on the same key: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K or 2K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).

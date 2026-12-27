@@ -53,7 +53,7 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", "sho
 print("Saved minute.mp4")
 ```
 
-At 720p this minute costs three 20-second clips: <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=20 clips=3 -->$10.68<!-- prices:end -->.
+At 720p this minute costs three 20-second clips: <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=20 clips=3 -->$10.47<!-- prices:end -->.
 
 ## How it works
 
@@ -76,7 +76,7 @@ At 720p this minute costs three 20-second clips: <!-- prices:start cost model=se
 | --- | --- | --- |
 | What the model sees | One still | The source's last 2 seconds, in motion |
 | Good for | A pause, a change of pace | Movement that must carry on |
-| 10 more seconds at 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=10 -->$4.38<!-- prices:end --> | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=17 rate=with_video -->$4.46<!-- prices:end --> |
+| 10 more seconds at 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=10 -->$4.15<!-- prices:end --> | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=17 rate=with_video -->$4.46<!-- prices:end --> |
 
 ## Make the joins hold
 

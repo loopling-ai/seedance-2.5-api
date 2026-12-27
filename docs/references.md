@@ -179,7 +179,7 @@ Images and sounds: nothing extra. A video bills its seconds beside the clip's, a
 
 | At 1080p | Seconds billed | Price |
 | --- | --- | ---: |
-| 8 s from images | 8 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=8 -->$3.51<!-- prices:end --> |
+| 8 s from images | 8 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=8 -->$3.32<!-- prices:end --> |
 | 8 s with a 4 s video | 8 + 6 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=14 rate=with_video -->$3.67<!-- prices:end --> |
 | 8 s with a 10 s video | 8 + 10 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=18 rate=with_video -->$4.72<!-- prices:end --> |
 

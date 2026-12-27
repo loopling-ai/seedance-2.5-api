@@ -79,10 +79,10 @@ console.log(generation.id)
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Seedance 2.0 | `seedance-2.0` | $0.0541 | $0.1164 | $0.2881 | $0.5987 | 4–15 s |
-| Seedance 2.5 | `seedance-2.5` | $0.0791 | $0.1779 | $0.4378 | $0.7035 | 4–30 s |
+| Seedance 2.5 | `seedance-2.5` | $0.0775 | $0.1745 | $0.4150 | $0.7035 | 4–30 s |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 | $0.1164 | – | – | 4–30 s |
 
-US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
+US dollars per second of video, pay as you go, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 Seedance 2.5 Flash takes the same request at 480p and 720p, up to 30 seconds, with up to 20 references:

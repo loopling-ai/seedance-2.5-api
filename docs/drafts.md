@@ -194,9 +194,9 @@ Sending one from the left column answers `draft_parameter_reused`, even with the
 
 | A 5-second shot, five tries | Price |
 | --- | ---: |
-| Five clips at 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 clips=5 -->$10.95<!-- prices:end --> |
-| Five drafts | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 clips=5 -->$2.00<!-- prices:end --> |
-| Then one promotion to 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.19<!-- prices:end --> |
+| Five clips at 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 clips=5 -->$10.40<!-- prices:end --> |
+| Five drafts | <!-- prices:start cost model=seedance-2.5 resolution=480p seconds=5 clips=5 -->$1.95<!-- prices:end --> |
+| Then one promotion to 1080p | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.08<!-- prices:end --> |
 | Or one promotion to 4K | <!-- prices:start cost model=seedance-2.5 resolution=4k seconds=5 -->$3.52<!-- prices:end --> |
 
 A draft you do not promote costs only itself. If you would keep the first take anyway, render it at 1080p straight away: a draft then only adds to the bill.

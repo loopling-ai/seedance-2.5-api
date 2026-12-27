@@ -45,7 +45,7 @@ with open("bakery.mp4", "wb") as f:
 print("Saved bakery.mp4")
 ```
 
-At 720p those 30 seconds cost <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=30 -->$5.34<!-- prices:end -->.
+At 720p those 30 seconds cost <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=30 -->$5.24<!-- prices:end -->.
 
 ## Submit only
 

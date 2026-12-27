@@ -49,9 +49,9 @@ print("Saved dancer.mp4")
 
 | `resolution` | Per second | Use it for |
 | --- | ---: | --- |
-| `480p` | <!-- prices:start rate model=seedance-2.5 resolution=480p -->$0.0791<!-- prices:end --> | Choosing a shot. Or a [draft](drafts.md), which can be promoted |
-| `720p` | <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> | Feeds and previews |
-| `1080p` | <!-- prices:start rate model=seedance-2.5 resolution=1080p -->$0.4378<!-- prices:end --> | Delivery |
+| `480p` | <!-- prices:start rate model=seedance-2.5 resolution=480p -->$0.0775<!-- prices:end --> | Choosing a shot. Or a [draft](drafts.md), which can be promoted |
+| `720p` | <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1745<!-- prices:end --> | Feeds and previews |
+| `1080p` | <!-- prices:start rate model=seedance-2.5 resolution=1080p -->$0.4150<!-- prices:end --> | Delivery |
 | `4k` | <!-- prices:start rate model=seedance-2.5 resolution=4k -->$0.7035<!-- prices:end --> | Large screens, and room to crop |
 
 ```json
