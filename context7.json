@@ -3,7 +3,7 @@
   "url": "https://context7.com/loopling-ai/seedance-2.5-api",
   "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "Seedance 2.5 API by loopling (third-party)",
-  "description": "Seedance 2.5 API by loopling, a third-party provider: generate video from text, images or frames, 4 to 30 seconds at 480p to 4K with sound, in Python, Node.js or curl. Guides for text to video, image to video, first and last frame, up to 50 reference files, extending and editing a clip, drafts, longer videos, authentication, polling a task's status, errors, and the price per second.",
+  "description": "Seedance 2.5 API by loopling, a third-party provider: generate video from text, images or frames, 4 to 30 seconds at 480p, 720p, 1080p and 4K, with audio, in Python, Node.js or curl. Guides for text to video, image to video, first and last frame, reference images, videos and audio, extending and editing a clip, drafts, longer videos, keeping your OpenAI SDK code, authentication and base URL, polling a task's status, errors, and the price per second.",
   "excludeFolders": [
     "scripts",
     ".github"
