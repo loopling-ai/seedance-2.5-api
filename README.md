@@ -1,6 +1,6 @@
 # Seedance 2.5 API
 
-Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, audio included: <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below the official price.
+loopling sells the Seedance 2.5 API pay as you go, with no subscription: <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, audio included, <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below the official price.
 
 **Same model. Less per second.**
 Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
