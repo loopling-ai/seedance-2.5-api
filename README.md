@@ -3,7 +3,7 @@
 loopling sells the Seedance 2.5 API pay as you go, with no subscription: <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, audio included, <!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end --> below the official price.
 
 **Same model. Less per second.**
-Seedance 2.5 by REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
+By REST API: text, frames or references in, an MP4 with sound out. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.5) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
@@ -263,7 +263,7 @@ About <!-- prices:start buys model=seedance-2.5 usd=10 -->129 seconds at 480p, 5
 
 ### How do I get a Seedance 2.5 API key?
 
-Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "seedance-2.5"` to `POST /v1/video/generations`. Step by step: [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access).
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, from $10, and create a key: no waitlist and no contract. Seedance 2.5 then costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second at 480p, $0.1745 at 720p, $0.4150 at 1080p and $0.7035 at 4K<!-- prices:end -->, pay as you go. Send `"model": "seedance-2.5"` to `POST /v1/video/generations`. Step by step: [Seedance 2.5 API access](https://loopling.ai/developers/guides/seedance-2.5-api-access).
 
 ### Seedance 2.5 Flash or Seedance 2.5?
 
