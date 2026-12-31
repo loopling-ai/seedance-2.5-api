@@ -17,7 +17,7 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 
 > Generate a 10-second warm and healing stop-motion-style video of small animals. The scene is a handmade miniature grassland set, with soft morning sunlight falling on a small meadow full of wildflowers. The little rabbit and squirrel in the frame have an adorable handmade felt / wool-felt toy texture, fluffy yet with clearly visible handcrafted fibers, and their movements show a subtle frame-by-frame stop-motion feel.
 
-## Seedance 2.5 API price per second
+## Seedance 2.5 API pricing per second
 
 <!-- prices:start official models=seedance-2.5,seedance-2.5-flash -->
 | Model | Resolution | Official price | loopling | Below official |
@@ -35,7 +35,7 @@ US dollars per second of video, audio included. Ours from [`/v1/models`](https:/
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->.
 Text-to-video and image-to-video cost the same. With a reference video, [other rates apply](https://loopling.ai/developers/docs/models#sec-billing).
 
-What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing).
+What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.5 API pricing](https://loopling.ai/developers/guides/seedance-2.5-api-pricing). As tables, with reference videos and extends: [docs/pricing.md](docs/pricing.md).
 
 The live list, no key needed:
 
@@ -251,7 +251,7 @@ Seedance 2.5 costs <!-- prices:start line model=seedance-2.5 -->$0.0775 a second
 
 ### How much below the official price is Seedance 2.5 on loopling?
 
-<!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end -->, by size: [both prices side by side](#seedance-25-api-price-per-second).
+<!-- prices:start below model=seedance-2.5 -->23% to 27%<!-- prices:end -->, by size: [both prices side by side](#seedance-25-api-pricing-per-second).
 
 ### What does a 5-second or 10-second Seedance 2.5 video cost?
 
