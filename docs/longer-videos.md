@@ -28,7 +28,12 @@ def render(body: dict) -> dict:
     if res.status_code != 202:
         raise SystemExit(res.text)
     while True:
-        gen = requests.get(f"{API}/{res.json()['id']}", headers=HEADERS).json()
+        poll = requests.get(f"{API}/{res.json()['id']}", headers=HEADERS)
+        if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+            time.sleep(5)
+            continue
+        poll.raise_for_status()
+        gen = poll.json()
         if gen["status"] == "succeeded":
             return gen["video"]
         if gen["status"] in ("failed", "cancelled"):

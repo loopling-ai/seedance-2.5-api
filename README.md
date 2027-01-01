@@ -29,7 +29,7 @@ Seedance 2.6 is on the same key, at <!-- prices:start line model=seedance-2.6 --
 | Seedance 2.5 Flash | 480p | $0.0673 | $0.0517 | 23% |
 | Seedance 2.5 Flash | 720p | $0.1512 | $0.1164 | 23% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 A 5-second Seedance 2.5 clip: <!-- prices:start clip5 model=seedance-2.5 -->$0.39 at 480p, $0.88 at 720p, $2.08 at 1080p and $3.52 at 4K<!-- prices:end -->.
@@ -73,9 +73,16 @@ Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/mod
 
 Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. You need no API key, only one top-up, from $10.
 
+Claude Code: run this in a terminal, then type `/mcp` in Claude Code, pick loopling and sign in.
+
 ```bash
-claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
-codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp
+```
+
+Codex: run this in a terminal, then sign in on the page it opens.
+
+```bash
+codex mcp add loopling --url https://loopling.ai/mcp
 ```
 
 Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
@@ -86,9 +93,10 @@ You need a loopling account with one completed top-up, then a key from [API keys
 
 ### curl
 
+It submits, prints the id, reads the status every 5 seconds, then saves the MP4. After a 429, a 5xx or a lost connection it reads again. It needs `curl` and `jq`. Stopped it early? The clip is still made: [read it by its id](https://loopling.ai/developers/docs/get-video-generation).
+
 ```bash
-# 1. Submit and keep the id (jq reads the JSON).
-R=$(curl -s https://loopling.ai/v1/video/generations \
+R=$(curl -sS https://loopling.ai/v1/video/generations \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -98,18 +106,19 @@ R=$(curl -s https://loopling.ai/v1/video/generations \
     "resolution": "720p",
     "duration": 5
   }')
-ID=$(echo "$R" | jq -r '.id // empty')
-[ -n "$ID" ] || echo "$R"
+ID=$(printf '%s' "$R" | jq -r '.id // empty')
+echo "${ID:-$R}"
 
-# 2. Poll every 5 seconds while it is queued or running.
 s=${ID:+queued}
 while [ "$s" = queued ] || [ "$s" = running ]; do
   sleep 5
-  s=$(curl -s https://loopling.ai/v1/video/generations/$ID \
-    -H "Authorization: Bearer $LOOPLING_API_KEY" | jq -r '.status // .error.message')
+  R=$(curl -sS -w '%{http_code}' https://loopling.ai/v1/video/generations/$ID \
+    -H "Authorization: Bearer $LOOPLING_API_KEY")
+  case "$R" in *429|*5??) continue ;; esac
+  s=$(printf '%s' "${R%???}" | jq -r '.error.message // .status')
+  s=${s:-running}
 done
 
-# 3. Download the MP4, or say how it ended.
 [ "$s" = succeeded ] && curl -fL https://loopling.ai/v1/video/generations/$ID/content \
   -H "Authorization: Bearer $LOOPLING_API_KEY" \
   -o lantern.mp4
@@ -141,10 +150,14 @@ res = requests.post(
 )
 res.raise_for_status()
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -184,11 +197,16 @@ const res = await fetch(API, {
 })
 const generation = await res.json()
 if (!res.ok) throw new Error(generation.error?.message ?? `HTTP ${res.status}`)
+console.log('Submitted', generation.id)
 
 // 2. Poll
 let gen
 for (;;) {
   const poll = await fetch(`${API}/${generation.id}`, { headers })
+  if (poll.status >= 429) { // on a 429 or a 5xx, read again
+    await new Promise((r) => setTimeout(r, 5000))
+    continue
+  }
   gen = await poll.json()
   if (!poll.ok) throw new Error(gen.error?.message ?? `HTTP ${poll.status}`)
   if (gen.status === 'succeeded') break
@@ -349,7 +367,7 @@ Clips carry no watermark and are kept until you delete them.
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 Images on the same key: Google's Nano Banana 3, from a prompt or up to 14 images of yours, at 1K, 2K or 4K: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).

@@ -30,10 +30,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -111,7 +115,7 @@ if (res.status !== 202) throw new Error(generation.error.message)
 console.log(generation.id)
 ```
 
-You get the new seconds alone, 4 to 30 of them. [Join them to the source](https://github.com/loopling-ai/seedance-api/blob/main/docs/extend-and-edit.md#join-the-two-into-one-file) with one ffmpeg command.
+You get the new seconds alone, 4 to 30 of them, and they open on the source's last frame. The source's sound is not read: describe a voice or music that should go on. [Join them to the source](https://github.com/loopling-ai/seedance-api/blob/main/docs/extend-and-edit.md#join-the-two-into-one-file) with one ffmpeg command.
 
 ## Edit
 
@@ -140,10 +144,14 @@ res = requests.post(
 if res.status_code != 202:
     raise SystemExit(res.text)  # the error says which field to fix
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 # 2. Poll every 5 seconds
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":
@@ -239,12 +247,12 @@ The source may be 4 to 30 seconds long and up to 50 MB. Leave `duration` out.
 
 | At 1080p | Seconds billed | Price |
 | --- | --- | ---: |
-| Extend by 5 s | 5 + 4 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=9 rate=with_video -->$2.36<!-- prices:end --> |
-| Extend by 10 s | 10 + 7 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=17 rate=with_video -->$4.46<!-- prices:end --> |
-| Extend by 30 s | 30 + 20 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=50 rate=with_video -->$13.10<!-- prices:end --> |
+| Extend by 5 s | 5 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=5 -->$2.08<!-- prices:end --> |
+| Extend by 10 s | 10 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=10 -->$4.15<!-- prices:end --> |
+| Extend by 30 s | 30 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=30 -->$12.45<!-- prices:end --> |
 | Edit an 8 s clip | 8 + 8 | <!-- prices:start cost model=seedance-2.5 resolution=1080p seconds=16 rate=with_video -->$4.20<!-- prices:end --> |
 
-An extend looks at the source's last 2 seconds, so a long source costs no more than a short one.
+An extend bills its new seconds alone, at the price of any clip, however long the source is.
 
 ## Draft it first
 

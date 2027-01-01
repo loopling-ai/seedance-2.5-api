@@ -13,7 +13,13 @@ async function render(body, file) {
   const { id, error } = await res.json()
   if (res.status !== 202) throw new Error(error.message)
   for (;;) {
-    const gen = await (await fetch(`${API}/${id}`, { headers })).json()
+    const poll = await fetch(`${API}/${id}`, { headers })
+    if (poll.status >= 429) { // on a 429 or a 5xx, read again
+      await new Promise((r) => setTimeout(r, 5000))
+      continue
+    }
+    const gen = await poll.json()
+    if (!poll.ok) throw new Error(gen.error.message)
     if (gen.status === 'succeeded') {
       const clip = await fetch(gen.video.url)
       await fs.promises.writeFile(file, Buffer.from(await clip.arrayBuffer()))

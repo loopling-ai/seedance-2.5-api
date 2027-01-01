@@ -27,7 +27,12 @@ def submit(body: dict) -> str:
 
 def save(generation_id: str) -> None:
     while True:
-        gen = requests.get(f"{API}/{generation_id}", headers=HEADERS).json()
+        poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+        if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+            time.sleep(5)
+            continue
+        poll.raise_for_status()
+        gen = poll.json()
         if gen["status"] == "succeeded":
             break
         if gen["status"] in ("failed", "cancelled"):

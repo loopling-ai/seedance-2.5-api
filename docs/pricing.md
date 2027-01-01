@@ -15,7 +15,7 @@ loopling sells the Seedance 2.5 API pay as you go, with no subscription: <!-- pr
 | 20 s | $1.55 | $3.49 | $8.30 | $14.07 |
 | 30 s | $2.33 | $5.24 | $12.45 | $21.11 |
 
-Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Seedance 2.5, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 Text, frames, reference images and sounds all cost this. A failed clip costs nothing.
@@ -32,19 +32,21 @@ Text, frames, reference images and sounds all cost this. A failed clip costs not
 | Seedance 2.5 Flash | 480p | $0.0673 | $0.0517 | 23% |
 | Seedance 2.5 Flash | 720p | $0.1512 | $0.1164 | 23% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 ## With a reference video, an extend or an edit
 
-A video you send is billed too, at its own rate: <!-- prices:start line model=seedance-2.5 rate=with_video -->$0.0473 a second at 480p, $0.1064 at 720p, $0.2619 at 1080p and $0.4340 at 4K<!-- prices:end -->.
+A video you send as a reference, or to edit, is billed too, at its own rate: <!-- prices:start line model=seedance-2.5 rate=with_video -->$0.0473 a second at 480p, $0.1064 at 720p, $0.2619 at 1080p and $0.4340 at 4K<!-- prices:end -->.
 
 | At 720p | Seconds billed | Price |
 | --- | --- | ---: |
 | 5 s with a 10 s reference video | 5 + 10 | <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=15 rate=with_video -->$1.60<!-- prices:end --> |
 | 10 s with a 3 s reference video | 10 + 7 | <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=17 rate=with_video -->$1.81<!-- prices:end --> |
-| Extend by 5 s | 5 + 4 | <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=9 rate=with_video -->$0.96<!-- prices:end --> |
+| Extend by 5 s | 5 | <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=5 -->$0.88<!-- prices:end --> |
 | Edit a 6 s clip | 6 + 6 | <!-- prices:start cost model=seedance-2.5 resolution=720p seconds=12 rate=with_video -->$1.28<!-- prices:end --> |
+
+An extend bills its new seconds alone, at the price of any clip, however long the source is.
 
 ## A draft, then the final
 
@@ -58,7 +60,7 @@ A draft costs a 480p clip and its promotion a clip at the new size. For 5 second
 | Seedance 2.5 | 1,290 s | 573 s | 240 s | 142 s |
 | Seedance 2.5 Flash | 1,934 s | 859 s | – | – |
 
-Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ## Read the price in code
